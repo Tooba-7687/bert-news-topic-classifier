@@ -1,0 +1,47 @@
+# BERT News Classifier Configuration
+# Configuration file for tuning the application settings
+
+# Text Processing
+TEXT:
+  MIN_LENGTH: 5
+  MAX_LENGTH: 512
+  PREPROCESSING: true
+  REMOVE_SPECIAL_CHARS: true
+  NORMALIZE_WHITESPACE: true
+
+# Model Settings
+MODEL:
+  DEVICE: "auto"  # auto, cpu, cuda
+  CACHE_MODEL: true
+  MODEL_PATH: "news_classifier_model"
+
+# Prediction Settings
+PREDICTION:
+  CONFIDENCE_THRESHOLD: 0.3
+  BATCH_SIZE: 10
+  SHOW_ALL_SCORES: true
+  TOP_K_SCORES: null  # null for all, or set to number like 3
+
+# UI Settings
+UI:
+  PAGE_TITLE: "BERT News Classifier"
+  PAGE_ICON: "📰"
+  LAYOUT: "wide"
+  SIDEBAR_STATE: "expanded"
+  
+# History & Storage
+HISTORY:
+  MAX_HISTORY: 50
+  PERSIST_HISTORY: false  # Set to true to save to file
+  HISTORY_FILE: "prediction_history.json"
+
+# Export Settings
+EXPORT:
+  ENABLE_CSV: true
+  ENABLE_JSON: true
+  ENABLE_EXCEL: false
+  
+# Logging
+LOGGING:
+  LEVEL: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  FORMAT: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
